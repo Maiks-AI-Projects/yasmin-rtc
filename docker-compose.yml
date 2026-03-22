@@ -1,0 +1,19 @@
+services:
+  yasmin-rtc:
+    image: node:20
+    container_name: yasmin-rtc
+    working_dir: /app
+    volumes:
+      - .:/app
+      - ../neural-bridge-orchestrator/.env:/app/.env
+    command: node index.js
+    ports:
+      - "3005:3005"
+    networks:
+      br187:
+        ipv4_address: 192.168.187.17
+    restart: unless-stopped
+
+networks:
+  br187:
+    external: true
